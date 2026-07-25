@@ -134,7 +134,7 @@
 
     .content {
       margin-left: 250px;
-      background: url(background.png) no-repeat;
+      background: url({% static 'images/indexb.jpg' %}) no-repeat;
       background-position: center;
       background-size: cover;
       height: 100vh;
@@ -168,7 +168,10 @@
       <h3>SMS - Admin Panel</h3>
     </div>
     <div class="right_area">
-      <a href="/logout" class="logout_btn">Logout</a>
+      <form method="post" action="{% url 'logout' %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="logout_btn">Logout</button>
+      </form>
     </div>
   </header>
   <!--header area end-->

@@ -132,6 +132,8 @@ def afterlogin_view(request):
             return redirect("student-dashboard")
         else:
             return render(request, "school/student_wait_for_approval.html")
+    # If user is authenticated but not in any expected group, redirect to index
+    return redirect("/")
 
 
 # for dashboard of adminnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
@@ -564,19 +566,18 @@ def teacher_view_attendance_view(request, cl):
     )
 
 
-@login_required(login_url='teacherlogin')
+@login_required(login_url="teacherlogin")
 @user_passes_test(is_teacher)
 def teacher_notice_view(request):
     form = forms.NoticeForm()
-    if request.method == 'POST':
+    if request.method == "POST":
         form = forms.NoticeForm(request.POST)
         if form.is_valid():
             notice = form.save(commit=False)
             notice.by = request.user.first_name or "school"
             notice.save()
-            return redirect('teacher-dashboard')
-    return render(request, 'school/teacher_notice.html', {'form': form})
-
+            return redirect("teacher-dashboard")
+    return render(request, "school/teacher_notice.html", {"form": form})
 
 
 # FOR STUDENT AFTER THEIR Loginnnnnnnnnnnnnnnnnnnnn
